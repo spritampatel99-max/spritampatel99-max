@@ -14,12 +14,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: platane/snk/svg-only@v3
+      - uses: actions/setup-python@v5
         with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg?palette=github-light
-            dist/snake-dark.svg?palette=github-dark&color_snake=#38BDF8
+          python-version: "3.12"
+
+      - name: Generate realistic snake (custom spline + berries)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python scripts/generate_snake.py
 
       - uses: peaceiris/actions-gh-pages@v4
         with:
