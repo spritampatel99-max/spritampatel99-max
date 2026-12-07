@@ -53,9 +53,6 @@ One app, three tools — merged into a single repository:
 - [**keshav-AI**](https://github.com/spritampatel99-max/keshav-AI) — J.A.R.V.I.S OS v1.0 voice assistant for Windows with offline Wikipedia option
 - [**Hand Flappy Bird**](https://github.com/spritampatel99-max/hand-flappy-bird) — gesture-controlled Flappy Bird in the browser
 - [**To-Do App**](https://github.com/spritampatel99-max/todo-app) — polished vanilla-JS task app with localStorage & dark mode
-- [**Internship Tracker**](https://github.com/spritampatel99-max/internship-tracker) — Django + Next.js app to track applications, interviews & follow-ups (dogfooded while job hunting)
-- [**OSS Pulse**](https://github.com/spritampatel99-max/oss-pulse) — GitHub contribution dashboard: PRs, issues, stars & recent activity for any username
-- [**Mock API Server**](https://github.com/spritampatel99-max/mock-api-server) — zero-config mock REST/GraphQL server with admin UI (Python stdlib only)
 - [**MY-Portfolio**](https://github.com/spritampatel99-max/MY-Portfolio) — this profile's source: my single-file portfolio site
 
 ---
