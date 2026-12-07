@@ -1,10 +1,22 @@
-# 👋 Pritam Patel
+<p align="center">
+  <a href="https://pritam-patel-portfolio.vercel.app">
+    <img src="https://capsule-render.vercel.app/api?type=wavy&color=gradient&height=140&section=header&text=Pritam%20Patel&fontSize=42&animation=fadeIn&fontColor=ffffff" alt="Pritam Patel" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=17&center=true&pause=900&color=38BDF8&lines=Cybersecurity+%26+Digital+Forensics;Django+%C2%B7+Next.js+%C2%B7+Kotlin+Developer;Building+AI+Agents+%26+Automation;Open+to+Internships" alt="Typing animation" />
+</p>
+
+<p align="center">
+  <a href="https://pritam-patel-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://www.linkedin.com/in/pritam-patel-866274440/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+  <img src="https://img.shields.io/badge/Open_to_Internships-4CC38A?style=for-the-badge" alt="Open to internships" />
+</p>
 
 **BCA Student · Cybersecurity & Digital Forensics · Full-stack, Android & AI Builder**
 
 📍 Delhi, India · 🎓 Manipal University Jaipur · 🛡️ ICSS — Indian Cybersecurity Studies
-
-🌐 Portfolio: [pritam-patel-portfolio.vercel.app](https://pritam-patel-portfolio.vercel.app) · 💼 Open to internships Â· [LinkedIn](https://www.linkedin.com/in/pritam-patel-866274440/)
 
 ---
 
@@ -36,6 +48,18 @@ One app, three tools — merged into a single repository:
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
+## 🐍 Contribution Snake
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake.svg" />
+    <img alt="Snake eating my GitHub contributions" src="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake-dark.svg" />
+  </picture>
+</p>
+
+<p align="center"><em>My GitHub contributions, eaten one square at a time — regenerated daily by a GitHub Action.</em></p>
+
 ## Featured Projects
 
 | Project | What it is | Stack |
@@ -47,6 +71,12 @@ One app, three tools — merged into a single repository:
 | [**J.A.R.V.I.S-AI**](https://github.com/spritampatel99-max/J.A.R.V.I.S-AI) | Modular voice-first desktop AI assistant — planner/executor agents, local-first Ollama with cloud fallback, desktop control | Python · LLMs |
 | [**NovaMart**](https://github.com/spritampatel99-max/Bhale_Bhale) | E-commerce storefront + admin dashboard — catalogue, cart, checkout, orders, analytics (educational prototype) | Django · Python |
 | [**Nokia Hand Arcade**](https://github.com/spritampatel99-max/nokia-hand-arcade) | 11 retro games controlled entirely by hand gestures via webcam | MediaPipe Hands · HTML5 Canvas |
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/spritampatel99-max/uno-arena/main/docs/screenshots/welcome.png" width="48%" alt="UNO Arena welcome screen" />
+  <img src="https://raw.githubusercontent.com/spritampatel99-max/uno-arena/main/docs/screenshots/arena-desktop.png" width="48%" alt="UNO Arena game arena" />
+</p>
+<p align="center"><em>UNO Arena — straight from the repo's docs/screenshots</em></p>
 
 ## Also on GitHub
 
