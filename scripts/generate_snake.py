@@ -111,38 +111,120 @@ def cell_center(x, y):
     return (ORIGIN_X + x * STEP + CELL / 2, ORIGIN_Y + y * STEP + CELL / 2)
 
 
-def serpentine_route():
-    """Entry off-screen left -> serpentine through every cell -> exit right."""
-    pts = [(-40.0, cell_center(0, 3)[1])]
-    for x in range(WEEKS):
-        ys = range(DAYS) if x % 2 == 0 else range(DAYS - 1, -1, -1)
-        for y in ys:
-            pts.append(cell_center(x, y))
-    pts.append((WIDTH + 45.0, cell_center(WEEKS - 1, 3)[1] + 0.4))
-    return pts
+def hunt_route(grid):
+    """Snake-game hunting route: enter, then always travel the shortest
+    grid path to the nearest uneaten contribution cell. Empty areas of
+    the graph are NOT covered — the snake only goes where food is.
+    Returns (route_points, eaten_cells_in_arrival_order)."""
+    from collections import deque
+
+    foods = {(x, y) for x in range(WEEKS) for y in range(DAYS) if grid[x][y] > 0}
+    if not foods:
+        mid_y = cell_center(0, 3)[1]
+        return [(-40.0, mid_y), (WIDTH + 45.0, mid_y)], []
+
+    first = min(foods, key=lambda c: (c[0], abs(c[1] - 3)))
+    pts = [(-40.0, cell_center(*first)[1]), cell_center(*first)]
+    eaten = [first]
+    remaining = set(foods) - {first}
+    current = first
+
+    def bfs_path(src, dst):
+        parent = {src: None}
+        q = deque([src])
+        while q:
+            cur = q.popleft()
+            if cur == dst:
+                break
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nb = (cur[0] + dx, cur[1] + dy)
+                if 0 <= nb[0] < WEEKS and 0 <= nb[1] < DAYS and nb not in parent:
+                    parent[nb] = cur
+                    q.append(nb)
+        # reconstruct src -> dst
+        path = []
+        node = dst
+        while node is not None and node != src:
+            path.append(node)
+            node = parent.get(node)
+        path.reverse()
+        return path
+
+    while remaining:
+        # nearest remaining food by BFS distance (tie-break: biggest day)
+        best = None
+        for cand in remaining:
+            p = bfs_path(current, cand)
+            key = (len(p), -grid[cand[0]][cand[1]], cand[0], cand[1])
+            if best is None or key < best[0]:
+                best = (key, cand, p)
+        _, target, path_cells = best
+        for cell in path_cells:
+            pts.append(cell_center(*cell))
+        eaten.append(target)
+        remaining.discard(target)
+        current = target
+
+    pts.append((WIDTH + 45.0, cell_center(*current)[1]))
+    return pts, eaten
 
 
-def catmull_rom_path(points):
-    if len(points) < 2:
-        return ""
-    d = [f"M {points[0][0]:.1f} {points[0][1]:.1f}"]
-    for i in range(len(points) - 1):
-        p0 = points[i - 1] if i > 0 else points[i]
-        p1, p2 = points[i], points[i + 1]
-        p3 = points[i + 2] if i + 2 < len(points) else p2
-        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
-        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
-        d.append(f"C {c1[0]:.1f} {c1[1]:.1f}, {c2[0]:.1f} {c2[1]:.1f}, {p2[0]:.1f} {p2[1]:.1f}")
-    return " ".join(d)
+def rounded_path(points, radius=6.0):
+    """Path with rounded corners + a dense polyline sampling of it.
 
+    Returns (d_string, sampled_points). Eat timings are computed from
+    the sampled arc lengths, so cells pop exactly when the head
+    (paced by arc length) reaches them."""
+    # Compress collinear runs to endpoints only.
+    simp = [points[0]]
+    for i in range(1, len(points) - 1):
+        ax, ay = points[i - 1]
+        bx, by = points[i]
+        cx, cy = points[i + 1]
+        if (bx - ax) * (cy - by) != (by - ay) * (cx - bx):
+            simp.append(points[i])
+    if len(points) > 1:
+        simp.append(points[-1])
 
-def cumulative_lengths(points):
-    cum = [0.0]
-    for i in range(1, len(points)):
-        dx = points[i][0] - points[i - 1][0]
-        dy = points[i][1] - points[i - 1][1]
-        cum.append(cum[-1] + math.hypot(dx, dy))
-    return cum
+    def unit(a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        n = math.hypot(dx, dy) or 1.0
+        return dx / n, dy / n
+
+    segments = []  # ("L", a, b) | ("Q", a, ctrl, b)
+    start = simp[0]
+    for i in range(1, len(simp) - 1):
+        prev, cur, nxt = simp[i - 1], simp[i], simp[i + 1]
+        if math.dist(prev, cur) < 1e-9 or math.dist(cur, nxt) < 1e-9:
+            continue
+        v1 = unit(cur, prev)
+        v2 = unit(cur, nxt)
+        q_start = (cur[0] + v1[0] * radius, cur[1] + v1[1] * radius)
+        q_end = (cur[0] + v2[0] * radius, cur[1] + v2[1] * radius)
+        segments.append(("L", start, q_start))
+        segments.append(("Q", q_start, cur, q_end))
+        start = q_end
+    segments.append(("L", start, simp[-1]))
+
+    d = [f"M {simp[0][0]:.1f} {simp[0][1]:.1f}"]
+    sampled = [segments[0][1]]
+    for seg in segments:
+        if seg[0] == "L":
+            _, a, b = seg
+            d.append(f"L {b[0]:.1f} {b[1]:.1f}")
+            steps = max(1, int(math.dist(a, b) / 4))
+            for s in range(1, steps + 1):
+                t = s / steps
+                sampled.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+        else:
+            _, a, ctrl, b = seg
+            d.append(f"Q {ctrl[0]:.1f} {ctrl[1]:.1f}, {b[0]:.1f} {b[1]:.1f}")
+            for s in range(1, 11):
+                t = s / 10
+                x = (1 - t) ** 2 * a[0] + 2 * (1 - t) * t * ctrl[0] + t * t * b[0]
+                y = (1 - t) ** 2 * a[1] + 2 * (1 - t) * t * ctrl[1] + t * t * b[1]
+                sampled.append((x, y))
+    return " ".join(d), sampled
 
 
 def esc(s):
@@ -150,27 +232,35 @@ def esc(s):
 
 
 def seg_rx(frac):
-    """Tail grows to a thick mid-body, then tapers slightly into the neck."""
+    """Tail grows to a thick mid-body, then tapers slightly into the neck.
+    Kept slimmer than a tile (max diameter ~12.6px on a 17px grid step)
+    so the body never blankets the boxes it passes over."""
     if frac < 0.68:
-        return 1.5 + (7.6 - 1.5) * (frac / 0.68) ** 0.8
-    return 7.6 - (7.6 - 6.1) * ((frac - 0.68) / 0.32)
+        return 1.3 + (6.3 - 1.3) * (frac / 0.68) ** 0.8
+    return 6.3 - (6.3 - 5.2) * ((frac - 0.68) / 0.32)
 
 
 def build_svg(grid, active_days, user, theme_name):
     theme = THEMES[theme_name]
-    route_pts = serpentine_route()
-    cum = cumulative_lengths(route_pts)
+    route_pts, order = hunt_route(grid)
+    route_d, sampled = rounded_path(route_pts)
+    # Arc-length table over the sampled rounded path -> exact eat moments.
+    cum = [0.0]
+    for i in range(1, len(sampled)):
+        cum.append(cum[-1] + math.dist(sampled[i - 1], sampled[i]))
     total_len = cum[-1] or 1.0
-    route_d = catmull_rom_path(route_pts)
-    # Cell (x,y) is route point index 1 + serpentine index; map via order list.
-    order = []
-    for x in range(WEEKS):
-        ys = range(DAYS) if x % 2 == 0 else range(DAYS - 1, -1, -1)
-        for y in ys:
-            order.append((x, y))
-    eat_frac = {}
-    for idx, (x, y) in enumerate(order):
-        eat_frac[(x, y)] = cum[idx + 1] / total_len
+    dur = round(max(16.0, min(36.0, total_len / 170.0)), 1)
+
+    def eat_fraction(cell):
+        cx, cy = cell_center(*cell)
+        best_i, best_d = 0, float("inf")
+        for i, (sx, sy) in enumerate(sampled):
+            dd = (sx - cx) ** 2 + (sy - cy) ** 2
+            if dd < best_d:
+                best_d, best_i = dd, i
+        return cum[best_i] / total_len
+
+    eat_frac = {cell: eat_fraction(cell) for cell in order}
 
     parts = []
     parts.append(
@@ -236,7 +326,7 @@ def build_svg(grid, active_days, user, theme_name):
         )
         css.append(
             f".{cls} {{ transform-origin: {cx:.1f}px {cy:.1f}px; "
-            f"animation: eat-{n} {DUR}s linear infinite; }}"
+            f"animation: eat-{n} {dur}s linear infinite; }}"
         )
     parts.append("<style>" + "".join(css) + "</style>")
 
@@ -265,7 +355,7 @@ def build_svg(grid, active_days, user, theme_name):
     parts.append("</g>")
 
     # Snake body: elliptical tapered segments with highlight + diamond marks.
-    spacing_sec = DUR * (SEG_PITCH_PX / total_len)
+    spacing_sec = dur * (SEG_PITCH_PX / total_len)
     parts.append('<g id="snake" filter="url(#snake-shadow)">')
     for i in range(SEGMENTS):
         frac = i / max(SEGMENTS - 1, 1)
@@ -283,7 +373,7 @@ def build_svg(grid, active_days, user, theme_name):
                 f'fill="{theme["diamond"]}" opacity="0.42" />'
             )
         seg.append(
-            f'<animateMotion dur="{DUR}s" begin="{begin:.3f}s" repeatCount="indefinite" rotate="auto">'
+            f'<animateMotion dur="{dur}s" begin="{begin:.3f}s" repeatCount="indefinite" rotate="auto">'
             '<mpath href="#snake-path" /></animateMotion>'
         )
         parts.append("<g>" + "".join(seg) + "</g>")
@@ -310,7 +400,7 @@ def build_svg(grid, active_days, user, theme_name):
         '<ellipse cx="2.8" cy="5.5" rx="0.7" ry="1.7" fill="#080b09" />'
         '<circle cx="3.3" cy="-6.0" r="0.6" fill="#ffffff" opacity="0.92" />'
         '<circle cx="3.3" cy="5.0" r="0.6" fill="#ffffff" opacity="0.92" />'
-        f'<animateMotion dur="{DUR}s" begin="{head_begin:.3f}s" repeatCount="indefinite" rotate="auto">'
+        f'<animateMotion dur="{dur}s" begin="{head_begin:.3f}s" repeatCount="indefinite" rotate="auto">'
         '<mpath href="#snake-path" /></animateMotion>'
         '</g>'
     )
