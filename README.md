@@ -1,22 +1,27 @@
-<p align="center">
-  <a href="https://pritam-patel-portfolio.vercel.app">
-    <img src="https://capsule-render.vercel.app/api?type=wavy&color=gradient&height=140&section=header&text=Pritam%20Patel&fontSize=42&animation=fadeIn&fontColor=ffffff" alt="Pritam Patel" />
-  </a>
-</p>
+<table>
+<tr>
+<td width="190" align="center" valign="top">
+  <img src="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/main/assets/profile.png" width="170" alt="Pritam Patel" />
+</td>
+<td valign="top">
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=17&center=true&pause=900&color=38BDF8&lines=Cybersecurity+%26+Digital+Forensics;Django+%C2%B7+Next.js+%C2%B7+Kotlin+Developer;Building+AI+Agents+%26+Automation;Open+to+Internships" alt="Typing animation" />
-</p>
-
-<p align="center">
-  <a href="https://pritam-patel-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://www.linkedin.com/in/pritam-patel-866274440/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <img src="https://img.shields.io/badge/Open_to_Internships-4CC38A?style=for-the-badge" alt="Open to internships" />
-</p>
+# 👋 Pritam Patel
 
 **BCA Student · Cybersecurity & Digital Forensics · Full-stack, Android & AI Builder**
 
 📍 Delhi, India · 🎓 Manipal University Jaipur · 🛡️ ICSS — Indian Cybersecurity Studies
+
+<a href="https://pritam-patel-portfolio.vercel.app"><img src="https://img.shields.io/badge/Portfolio-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/pritam-patel-866274440/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<img src="https://img.shields.io/badge/Open_to_Internships-4CC38A?style=for-the-badge" alt="Open to internships" />
+
+</td>
+</tr>
+</table>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=17&center=true&pause=900&color=38BDF8&lines=Cybersecurity+%26+Digital+Forensics;Django+%C2%B7+Next.js+%C2%B7+Kotlin+Developer;Building+AI+Agents+%26+Automation;Open+to+Internships" alt="Typing animation" />
+</p>
 
 ---
 
