@@ -17,13 +17,11 @@ I'm a first-year BCA student building practical projects across the stack — fr
 - 🧰 Tools explored: Kali Linux, Nmap, Wireshark, Burp Suite, Metasploit, TryHackMe
 - 📫 Reach me via my [portfolio](https://pritam-patel-portfolio.vercel.app) — GitHub is the fastest way to see my work
 
-## 🚀 Latest Builds
+## 🚀 Latest Build
 
-Three new projects, built & tested end-to-end:
+One app, three tools — merged into a single repository:
 
-- 🎯 [**Internship Tracker**](https://github.com/spritampatel99-max/internship-tracker) — Django REST + Next.js app to track applications, interviews, deadlines & follow-ups (with guarded pipeline statuses and overdue alerts). Dogfooded while job hunting.
-- 📊 [**OSS Pulse**](https://github.com/spritampatel99-max/oss-pulse) — open-source contribution dashboard: PRs authored/merged/open, issues, stars & recent activity for any GitHub username, in one clean Next.js dashboard.
-- 🧪 [**Mock API Server**](https://github.com/spritampatel99-max/mock-api-server) — zero-config mock REST/GraphQL server with admin UI (Python stdlib only): path-param interpolation, delays, request log & GraphQL tester.
+- 🚀 [**Dev Suite**](https://github.com/spritampatel99-max/dev-suite) — one Next.js app on one localhost: 🎯 Internship Tracker (applications, interviews & follow-ups) · 📊 OSS Pulse (GitHub contribution dashboard) · 🧪 Mock API Server (zero-config mock REST/GraphQL + admin UI).
 
 ## Tech Stack
 
