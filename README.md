@@ -4,7 +4,7 @@
 
 📍 Delhi, India · 🎓 Manipal University Jaipur · 🛡️ ICSS — Indian Cybersecurity Studies
 
-🌐 Portfolio: [pritam-patel-portfolio.vercel.app](https://pritam-patel-portfolio.vercel.app) · 💼 Open to internships
+🌐 Portfolio: [pritam-patel-portfolio.vercel.app](https://pritam-patel-portfolio.vercel.app) · 💼 Open to internships Â· [LinkedIn](https://www.linkedin.com/in/pritam-patel-866274440/)
 
 ---
 
