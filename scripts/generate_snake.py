@@ -83,6 +83,8 @@ def fetch_contributions(token, user):
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read().decode())
+    if data.get("errors") or "data" not in data or not data["data"].get("user"):
+        raise SystemExit(f"GitHub GraphQL error: {data.get('errors', data)}")
     weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     grid = [[0] * DAYS for _ in range(WEEKS)]
     active = 0

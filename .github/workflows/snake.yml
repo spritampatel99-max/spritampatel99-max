@@ -2,7 +2,7 @@ name: Generate Snake
 
 on:
   schedule:
-    - cron: "0 3 * * *"
+    - cron: "0 3,15 * * *"  # twice daily (03:00 + 15:00 UTC)
   workflow_dispatch:
 
 permissions:

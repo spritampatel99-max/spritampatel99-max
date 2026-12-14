@@ -57,20 +57,20 @@ One app, three tools — merged into a single repository:
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake.svg" />
-    <img alt="Snake eating my GitHub contributions" src="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake-dark.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake-dark.svg?v=2026-12-14" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake.svg?v=2026-12-14" />
+    <img alt="Snake eating my GitHub contributions" src="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/output/snake-dark.svg?v=2026-12-14" />
   </picture>
 </p>
 
-<p align="center"><em>My GitHub contributions, eaten one square at a time — regenerated daily by a GitHub Action.</em></p>
+<p align="center"><em>My GitHub contributions, eaten one square at a time — regenerated twice daily by a GitHub Action.</em></p>
 
 ## Featured Projects
 
 | Project | What it is | Stack |
 |---|---|---|
 | [**CityPulse**](https://github.com/spritampatel99-max/CityPulse) | Smart City Information & Management Platform — multi-city Django REST backend + Next.js dashboard with an honest data-freshness policy | Django · Next.js · TypeScript |
-| [**Argus**](https://github.com/spritampatel99-max/argus) | Pentesting toolkit for AI agents — tools, browser, evidence & notes for **authorized** testing | Python |
+| [**Argus**](https://github.com/spritampatel99-max/argus) | Pentesting toolkit for AI agents — 5 specialist agents, scope/approval guard-rails, evidence & reports for **authorized** testing (169 tests, CI green) | Python |
 | [**UNO Arena**](https://github.com/spritampatel99-max/uno-arena) | Real-time multiplayer UNO — private rooms, QR invites, bots, live chat, rematches ([play online](https://uno-arena-g0gj.onrender.com)) | Node.js · JavaScript · SSE |
 | [**JARVIS-AI-MOBILE**](https://github.com/spritampatel99-max/JARVIS-AI-MOBILE) | Autonomous AI assistant for Android — voice commands, routines, multi-provider AI, on-device memory | Kotlin · Jetpack Compose |
 | [**J.A.R.V.I.S-AI**](https://github.com/spritampatel99-max/J.A.R.V.I.S-AI) | Modular voice-first desktop AI assistant — planner/executor agents, local-first Ollama with cloud fallback, desktop control | Python · LLMs |
