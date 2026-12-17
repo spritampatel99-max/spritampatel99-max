@@ -73,8 +73,8 @@ One app, three tools — merged into a single repository:
 | [**Argus**](https://github.com/spritampatel99-max/argus) | Pentesting toolkit for AI agents — 5 specialist agents, scope/approval guard-rails, evidence & reports for **authorized** testing (169 tests, CI green) | Python |
 | [**UNO Arena**](https://github.com/spritampatel99-max/uno-arena) | Real-time multiplayer UNO — private rooms, QR invites, bots, live chat, rematches ([play online](https://uno-arena-g0gj.onrender.com)) | Node.js · JavaScript · SSE |
 | [**JARVIS-AI-MOBILE**](https://github.com/spritampatel99-max/JARVIS-AI-MOBILE) | Autonomous AI assistant for Android — voice commands, routines, multi-provider AI, on-device memory | Kotlin · Jetpack Compose |
-| [**J.A.R.V.I.S-AI**](https://github.com/spritampatel99-max/J.A.R.V.I.S-AI) | Modular voice-first desktop AI assistant — planner/executor agents, local-first Ollama with cloud fallback, desktop control | Python · LLMs |
-| [**NovaMart**](https://github.com/spritampatel99-max/Bhale_Bhale) | E-commerce storefront + admin dashboard — catalogue, cart, checkout, orders, analytics (educational prototype) | Django · Python |
+| [**jarvis-ai**](https://github.com/spritampatel99-max/jarvis-ai) | Modular voice-first desktop AI assistant — planner/executor agents, local-first Ollama with cloud fallback, desktop control | Python · LLMs |
+| [**NovaMart**](https://github.com/spritampatel99-max/NovaMart) | E-commerce storefront + admin dashboard — catalogue, cart, checkout, orders, analytics (educational prototype) | Django · Python |
 | [**Nokia Hand Arcade**](https://github.com/spritampatel99-max/nokia-hand-arcade) | 11 retro games controlled entirely by hand gestures via webcam | MediaPipe Hands · HTML5 Canvas |
 
 <p align="center">
