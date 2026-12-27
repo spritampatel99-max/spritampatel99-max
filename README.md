@@ -1,4 +1,4 @@
-<table>
+﻿<table>
 <tr>
 <td width="190" align="center" valign="top">
   <img src="https://raw.githubusercontent.com/spritampatel99-max/spritampatel99-max/main/assets/profile.png" width="170" alt="Pritam Patel" />
@@ -69,27 +69,34 @@ One app, three tools — merged into a single repository:
 
 | Project | What it is | Stack |
 |---|---|---|
-| [**CityPulse**](https://github.com/spritampatel99-max/CityPulse) | Smart City Information & Management Platform — multi-city Django REST backend + Next.js dashboard with an honest data-freshness policy | Django · Next.js · TypeScript |
-| [**Argus**](https://github.com/spritampatel99-max/argus) | Pentesting toolkit for AI agents — 5 specialist agents, scope/approval guard-rails, evidence & reports for **authorized** testing (169 tests, CI green) | Python |
-| [**UNO Arena**](https://github.com/spritampatel99-max/uno-arena) | Real-time multiplayer UNO — private rooms, QR invites, bots, live chat, rematches ([play online](https://uno-arena-g0gj.onrender.com)) | Node.js · JavaScript · SSE |
-| [**JARVIS-AI-MOBILE**](https://github.com/spritampatel99-max/JARVIS-AI-MOBILE) | Autonomous AI assistant for Android — voice commands, routines, multi-provider AI, on-device memory | Kotlin · Jetpack Compose |
-| [**jarvis-ai**](https://github.com/spritampatel99-max/jarvis-ai) | Modular voice-first desktop AI assistant — planner/executor agents, local-first Ollama with cloud fallback, desktop control | Python · LLMs |
-| [**NovaMart**](https://github.com/spritampatel99-max/NovaMart) | E-commerce storefront + admin dashboard — catalogue, cart, checkout, orders, analytics (educational prototype) | Django · Python |
-| [**Nokia Hand Arcade**](https://github.com/spritampatel99-max/nokia-hand-arcade) | 11 retro games controlled entirely by hand gestures via webcam | MediaPipe Hands · HTML5 Canvas |
+| [**ForensiX**](https://github.com/spritampatel99-max/ForensiX) | Local-first digital forensics platform - evidence vault, hashing, metadata, timelines, chain of custody and reports (Windows) | Python · Streamlit · SQLite |
+| [**CityPulse**](https://github.com/spritampatel99-max/CityPulse) | Smart City Information & Management Platform - multi-city Django REST backend + Next.js dashboard with an honest data-freshness policy | Django · Next.js · TypeScript |
+| [**Argus**](https://github.com/spritampatel99-max/argus) | Pentesting toolkit for AI agents - 5 specialist agents, scope/approval guard-rails, evidence & reports for **authorized** testing (169 tests, CI green) | Python |
+| [**UNO Arena**](https://github.com/spritampatel99-max/uno-arena) | Real-time multiplayer UNO - private rooms, QR invites, bots, live chat, rematches ([play online](https://uno-arena-g0gj.onrender.com)) | Node.js · JavaScript · SSE |
+| [**JARVIS-AI-MOBILE**](https://github.com/spritampatel99-max/JARVIS-AI-MOBILE) | Autonomous AI assistant for Android - voice commands, routines, multi-provider AI, on-device memory | Kotlin · Jetpack Compose |
+| [**Dev Suite**](https://github.com/spritampatel99-max/dev-suite) | One Next.js app, three tools: Internship Tracker, OSS Pulse, and a zero-config mock API server + admin UI | Next.js · JavaScript |
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/spritampatel99-max/uno-arena/main/docs/screenshots/welcome.png" width="48%" alt="UNO Arena welcome screen" />
   <img src="https://raw.githubusercontent.com/spritampatel99-max/uno-arena/main/docs/screenshots/arena-desktop.png" width="48%" alt="UNO Arena game arena" />
 </p>
-<p align="center"><em>UNO Arena — straight from the repo's docs/screenshots</em></p>
+<p align="center"><em>UNO Arena - straight from the repo's docs/screenshots</em></p>
+
+## JARVIS Family (3 builds, 3 roles)
+
+- [**JARVIS-AI-MOBILE**](https://github.com/spritampatel99-max/JARVIS-AI-MOBILE) - Android app (Kotlin/Jetpack Compose), voice + routines + on-device memory.
+- [**jarvis-ai**](https://github.com/spritampatel99-max/jarvis-ai) - Desktop/modular assistant (Python), planner/executor, local-first Ollama with cloud fallback.
+- [**keshav-AI**](https://github.com/spritampatel99-max/keshav-AI) - Desktop prototype/experimental build (Python), voice-first Windows assistant.
 
 ## Also on GitHub
 
-- [**keshav-AI**](https://github.com/spritampatel99-max/keshav-AI) — J.A.R.V.I.S OS v1.0 voice assistant for Windows with offline Wikipedia option
-- [**Hand Flappy Bird**](https://github.com/spritampatel99-max/hand-flappy-bird) — gesture-controlled Flappy Bird in the browser
-- [**To-Do App**](https://github.com/spritampatel99-max/todo-app) — polished vanilla-JS task app with localStorage & dark mode
-- [**MY-Portfolio**](https://github.com/spritampatel99-max/MY-Portfolio) — this profile's source: my single-file portfolio site
-
+- [**NovaMart**](https://github.com/spritampatel99-max/NovaMart) - Django e-commerce storefront + admin dashboard (educational prototype)
+- [**Nokia Hand Arcade**](https://github.com/spritampatel99-max/nokia-hand-arcade) - 11 hand-gesture browser games ([play](https://spritampatel99-max.github.io/nokia-hand-arcade/))
+- [**Hand Flappy Bird**](https://github.com/spritampatel99-max/hand-flappy-bird) - gesture-controlled Flappy Bird ([play](https://spritampatel99-max.github.io/hand-flappy-bird/))
+- [**To-Do App**](https://github.com/spritampatel99-max/todo-app) - vanilla-JS task app with localStorage & dark mode ([play](https://spritampatel99-max.github.io/todo-app/))
+- [**WAPI (SkyCast)**](https://github.com/spritampatel99-max/WAPI) - Flask weather dashboard (local app)
+- [**MY-Portfolio**](https://github.com/spritampatel99-max/MY-Portfolio) - this profile's source: my single-file portfolio site
 ---
 
 ⭐️ Thanks for visiting — if a project helps you, a star is always appreciated!
+
